@@ -1,0 +1,35 @@
+# ------------------------------------------------------------------
+# CONFIDENTIAL: offer content is NEVER tracked.
+# Tender specs, company templates, past proposals, inputs, drafts,
+# logs and outputs all live under offers/ and stay on this machine.
+# ------------------------------------------------------------------
+offers/*
+!offers/README.md
+
+# Shared confidential libraries (if you ever add them at repo root)
+library/
+private/
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Claude Code personal settings (team settings in .claude/settings.json ARE tracked)
+.claude/settings.local.json
+
+# Office / OS temp files
+~$*
+*.tmp
+.~lock.*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
