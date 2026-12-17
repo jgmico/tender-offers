@@ -5,7 +5,7 @@ description: Phase 0. Create a new tender offer folder from the scaffold and reg
 
 # New offer (phase 0)
 
-1. **Get the offer id.** Ask for it if not given. Format `YYYY-NN-client-short-topic` (see
+1. **Get the offer id.** Ask for it if not given. Format `YYYY-MM-client-short-topic`, where `MM` is the current month (see
    `docs/conventions.md`). Propose one from what the user said.
 2. **Create the folder:** `python tools/new_offer.py <offer-id>`.
 3. **Tell the user what to drop where**, then wait until they confirm the files are in place:

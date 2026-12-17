@@ -5,7 +5,8 @@ description: Phase 6. Assemble the Markdown drafts into the company Word templat
 
 # Build Word document (phase 6) ⛔
 
-**Input:** `work/drafts/*.md`, `01-templates/*`. **Output:** `output/<offer-id>_<part>_vN.docx`.
+**Input:** `work/drafts/*.md`, `01-templates/*`. **Output:** `output/<folder>/<offer-id>_<part>_vN.docx`,
+with `<folder>` = `technical`, `financial` or `admin` (see `docs/conventions.md`, Output files).
 
 ## Steps
 
@@ -19,11 +20,12 @@ description: Phase 6. Assemble the Markdown drafts into the company Word templat
 3. **Build** one document per deliverable/envelope in the plan:
    ```
    python tools/build_docx.py --offer offers/<id> --template 01-templates/<file>.docx \
-     --out output/<id>_<part>_v1.docx --drafts "work/drafts/*.md" [--strip-heading-numbers]
+     --out output/<folder>/<id>_<part>_v1.docx --drafts "work/drafts/*.md" [--strip-heading-numbers]
    ```
    Use `--drafts` with a narrower pattern if a deliverable contains only some sections. Never overwrite
-   an output: increase `vN`.
-4. **Verify** the result: `python tools/extract_docx.py offers/<id>/output/<file>.docx offers/<id>/work/extracted/OUT-vN`
+   an output: increase `vN`, and once the new version is built move the one it replaces to
+   `output/<folder>/previous/`.
+4. **Verify** the result: `python tools/extract_docx.py offers/<id>/output/<folder>/<file>.docx offers/<id>/work/extracted/OUT-vN`
    and skim it: all sections present and in order, images in, no Markdown syntax left (`**`, `#`, `|`).
    Report styles that fell back and images that failed.
 5. ⛔ **Gate:** hand over to the user for the final review in Word (TOC update, layout, captions,

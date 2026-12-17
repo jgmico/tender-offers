@@ -1,7 +1,7 @@
 """Create a new offer folder from templates/offer-scaffold.
 
 Usage: python tools/new_offer.py <offer-id>
-Offer id: YYYY-NN-client-short-topic (lowercase, digits, hyphens).
+Offer id: YYYY-MM-client-short-topic (lowercase, digits, hyphens).
 """
 import datetime
 import re
@@ -23,7 +23,7 @@ def main() -> int:
         return 1
     offer_id = sys.argv[1].strip()
     if not ID_RE.match(offer_id):
-        print(f"Invalid offer id '{offer_id}'. Expected e.g. 2026-01-acme-data-platform")
+        print(f"Invalid offer id '{offer_id}'. Expected e.g. 2026-12-acme-data-platform")
         return 1
     dest = OFFERS / offer_id
     if dest.exists():

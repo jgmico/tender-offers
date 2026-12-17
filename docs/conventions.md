@@ -2,7 +2,7 @@
 
 ## Offer id
 
-`YYYY-NN-client-short-topic`, lowercase, hyphens. Example: `2026-01-acme-data-platform`.
+`YYYY-MM-client-short-topic`, lowercase, hyphens. `MM` is the month the offer starts (not a sequence number). Example: `2026-12-acme-data-platform`.
 
 ## Document codes
 
@@ -93,5 +93,14 @@ Written automatically by a hook on every file Claude creates or edits inside the
 
 ## Output files
 
-`output/<offer-id>_<part>_v<N>.docx`, e.g. `2026-01-acme-data-platform_technical_v1.docx`. Never overwrite:
-increase `N`.
+`output/<folder>/<offer-id>_<part>_v<N>.docx`, e.g.
+`output/technical/2026-12-acme-data-platform_technical_v1.docx`. Never overwrite: increase `N`.
+
+| Folder | Content |
+|---|---|
+| `output/technical/` | technical offer, current version only |
+| `output/financial/` | financial offer, current version only |
+| `output/admin/` | forms, declarations and other administrative documents |
+
+When a new version is built, move the one it replaces to `previous/` inside the same folder (create it if
+missing). If the tender asks for other envelopes, add a folder with the name of the envelope.

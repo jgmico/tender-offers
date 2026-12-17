@@ -71,7 +71,7 @@ solid offer with minimal effort. The human's time goes to decisions and business
 - **In:** drafts, company template.
 - **Do:** assemble the drafts into the company Word template with `tools/build_docx.py`. Remaining
   `[[...]]` markers are highlighted in yellow so they are easy to find in Word.
-- **Out:** `output/<id>_<envelope>_vN.docx`.
+- **Out:** `output/<envelope>/<id>_<envelope>_vN.docx` (folders in [conventions.md](conventions.md#output-files)).
 - ⛔ **Gate:** the human does the final review in Word (layout, final touches, signature,
   annexes) and decides when it is ready to submit. Edits made in Word are **not** synced back:
   after this point Word is the master. Log it.

@@ -1,7 +1,7 @@
 """Assemble Markdown drafts into a Word document based on the company template.
 
 Usage:
-  python tools/build_docx.py --offer offers/<id> --template <template.docx> --out output/<file>.docx
+  python tools/build_docx.py --offer offers/<id> --template <template.docx> --out output/<folder>/<file>.docx
                              [--drafts "work/drafts/*.md"] [--strip-heading-numbers]
                              [--clear-body] [--image-width-cm 15]
 
